@@ -10,7 +10,9 @@
 package org.openmrs.module.datafilter.impl.api.db;
 
 import java.util.Collection;
+import java.util.List;
 
+import org.openmrs.User;
 import org.openmrs.module.datafilter.impl.EntityBasisMap;
 
 public interface DataFilterDAO {
@@ -58,4 +60,15 @@ public interface DataFilterDAO {
 	 * @return A collection of {@link EntityBasisMap}s matching the specified criteria
 	 */
 	Collection<EntityBasisMap> getEntityBasisMapsByBasis(String entityType, String basisType, String basisIdentifier);
+	
+	/**
+	 * Saves a list of basis identifiers for a given entity.
+	 */
+	void saveEntityBasisMappings(Integer entityIdentifier, String entityType, List<Integer> basisIdentifiers,
+	        String basisType, User authenticatedUser);
+	
+	/**
+	 * Retrieves a list of basis identifiers for a given entity.
+	 */
+	List<Integer> getEntityBasisMappings(Integer entityIdentifier, String entityType, String basisType);
 }
