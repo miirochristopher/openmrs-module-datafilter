@@ -11,6 +11,7 @@ package org.openmrs.module.datafilter.impl.api.impl;
 
 import java.util.Collection;
 import java.util.Collections;
+import java.util.List;
 
 import org.apache.commons.lang3.StringUtils;
 import org.hibernate.Hibernate;
@@ -18,6 +19,7 @@ import org.openmrs.OpenmrsMetadata;
 import org.openmrs.OpenmrsObject;
 import org.openmrs.Privilege;
 import org.openmrs.Role;
+import org.openmrs.User;
 import org.openmrs.api.APIException;
 import org.openmrs.api.context.Context;
 import org.openmrs.api.impl.BaseOpenmrsService;
@@ -140,12 +142,24 @@ public class DataFilterServiceImpl extends BaseOpenmrsService implements DataFil
 	
 	@Override
 	public Collection<EntityBasisMap> getEntityBasisMapsByBasis(Class<? extends OpenmrsObject> entityClass,
-			OpenmrsObject basis) {
+	        OpenmrsObject basis) {
 		return getEntityBasisMapsByBasis(entityClass.getName(), basis);
 	}
 	
 	@Override
 	public Collection<EntityBasisMap> getEntityBasisMapsByBasis(String entityClassName, OpenmrsObject basis) {
 		return dao.getEntityBasisMapsByBasis(entityClassName, Hibernate.getClass(basis).getName(), basis.getId().toString());
+	}
+	
+	@Transactional
+	@Override
+	public void saveEntityBasisMappings(Integer entityIdentifier, String entityType, List<Integer> basisIdentifiers,
+	        String basisType, User authenticatedUser) {
+		dao.saveEntityBasisMappings(entityIdentifier, entityType, basisIdentifiers, basisType, authenticatedUser);
+	}
+	
+	@Override
+	public List<Integer> getEntityBasisMappings(Integer entityIdentifier, String entityType, String basisType) {
+		return dao.getEntityBasisMappings(entityIdentifier, entityType, basisType);
 	}
 }
